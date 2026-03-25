@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MetaDrive Racing Tournament</title>
+    <link rel="stylesheet" href="/static/style.css?v=7">
+</head>
+<body>
+    <header>
+        <div class="header-title">
+            <h1>MetaDrive Racing Tournament</h1>
+            <a href="https://vail-ucla.github.io/" target="_blank" rel="noopener" class="vail-link">
+                <span class="vail-text">Presented by</span>
+                <img src="/assets/vail-logo.png" alt="VAIL Lab" class="vail-logo">
+            </a>
+        </div>
+        <p class="subtitle">26 Winter CS260R - Reinforcement Learning</p>
+
+        <!-- Auth bar -->
+        <div id="auth-bar">
+            <div id="auth-login" class="auth-section">
+                <input type="text" id="token-input" placeholder="Enter your token" autocomplete="off">
+                <button id="login-btn" class="btn btn-primary btn-small">Login</button>
+            </div>
+            <div id="auth-info" class="auth-section" style="display:none;">
+                <span id="user-info"></span>
+                <button id="logout-btn" class="btn btn-small">Logout</button>
+            </div>
+        </div>
+        <div id="site-stats" class="site-stats"></div>
+    </header>
+
+    <nav>
+        <button class="tab active" data-tab="leaderboard">Leaderboard</button>
+        <button class="tab" data-tab="highlights">Highlights</button>
+        <button class="tab auth-required" data-tab="upload" style="display:none;">Upload Agent</button>
+        <button class="tab auth-required" data-tab="race" style="display:none;">Run Race</button>
+        <button class="tab auth-required" data-tab="matches" style="display:none;">Match History</button>
+        <button class="tab admin-only" data-tab="admin" style="display:none;">Admin Panel</button>
+    </nav>
+
+    <main>
+        <!-- Leaderboard Tab -->
+        <section id="leaderboard" class="tab-content active">
+            <div id="score-card" class="score-card auth-required" style="display:none;"></div>
+            <div id="leaderboard-container">
+                <table id="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th class="sortable" data-sort="name">Name</th>
+                            <th class="sortable sorted-desc" data-sort="win_rate">Win Rate <span class="sort-arrow">&#9660;</span></th>
+                            <th class="sortable" data-sort="total_episodes">Episodes</th>
+                            <th class="sortable" data-sort="total_wins">Wins</th>
+                            <th class="sortable" data-sort="total_losses">Losses</th>
+                            <th class="sortable" data-sort="elo_rating">ELO</th>
+                            <th class="sortable" data-sort="avg_route_completion">Avg Route</th>
+                            <th id="th-est-score" style="display:none;">Est. Score</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body">
+                    </tbody>
+                </table>
+                <p id="leaderboard-empty" class="empty-msg" style="display:none;">No submissions yet. Upload an agent to get started!</p>
+            </div>
+            <button id="refresh-leaderboard" class="btn">Refresh</button>
+            <div class="info-note">
+                Win rate (wins / episodes) is used for ranking. ELO and avg route are for reference only. 
+                <!-- <br><strong style="color: #38bdf8;">After project due, another round-robin will be run for final ranking.</strong>  
+                <br><strong style="color: #f83838; font-size: 1.5em;">Make sure you submit your final agent zip file to Bruinlearn. We will use that for the final evaluation.</strong>   -->
+            </div>
+        </section>
+
+        <!-- Highlights Tab -->
+        <section id="highlights" class="tab-content">
+            <div class="info-note">
+                Highlight episode from the most recent ranked matches. Click to expand details and view replay.
+            </div>
+            <div id="highlights-container">
+                <p id="highlights-empty" class="empty-msg" style="display:none;">No highlights yet. Highlights appear after ranked matches complete.</p>
+            </div>
+        </section>
+
+        <!-- Upload Tab -->
+        <section id="upload" class="tab-content">
+            <form id="upload-form">
+                <div class="form-group">
+                    <label for="file">Agent ZIP File</label>
+                    <input type="file" id="file" name="file" accept=".zip" required>
+                    <small>Zip your agent directory containing agent.py (with CREATOR_NAME and CREATOR_UID) and model files. Your CREATOR_UID must match your account UID.</small>
+                </div>
+                <button type="submit" class="btn btn-primary">Upload</button>
+            </form>
+            <div id="upload-status" class="status-msg"></div>
+        </section>
+
+        <!-- Race Tab -->
+        <section id="race" class="tab-content">
+            <div class="info-note">
+                Student-initiated 1v1 races are <strong>friendly (unranked)</strong> and do not affect the leaderboard.
+                Ranked matches are automatically triggered when an agent is uploaded.
+                <span class="admin-only-inline" style="display:none;">Round-robin resets all leaderboard stats and re-races every pair.</span>
+            </div>
+
+            <div class="race-section">
+                <h3>1v1 Race</h3>
+                <form id="race-1v1-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="uid_a">Agent A</label>
+                            <select id="uid_a" name="uid_a" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="uid_b">Agent B</label>
+                            <select id="uid_b" name="uid_b" required></select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="episodes_1v1">Episodes <span id="episodes-limit-hint" style="display:none;">(max 3)</span></label>
+                            <input type="number" id="episodes_1v1" value="3" min="1" max="20">
+                        </div>
+                        <div class="form-group">
+                            <label for="seed_1v1">Seed</label>
+                            <input type="number" id="seed_1v1" value="0" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="map_1v1">Map</label>
+                            <select id="map_1v1" name="map_name">
+                                <option value="circuit">Circuit (default)</option>
+                                <option value="oval">Oval</option>
+                                <!-- <option value="speedway">Speedway</option> -->
+                                <option value="serpentine">Serpentine</option>
+                                <option value="hairpin">Hairpin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Start 1v1 Race</button>
+                </form>
+            </div>
+
+            <div class="race-section admin-only" style="display:none;">
+                <h3>Round-Robin</h3>
+                <p>Scans uploads/ for valid agents (folder exists + active in DB). Race every pair in 1v1 matches.</p>
+                <form id="race-rr-form">
+                    <div class="form-group">
+                        <label>Select maps and episodes per map:</label>
+                        <div id="rr-map-options" class="rr-map-grid">
+                            <label class="rr-map-item">
+                                <input type="checkbox" name="rr_map" value="circuit" checked>
+                                Circuit
+                                <input type="number" class="rr-map-episodes" data-map="circuit" value="3" min="1" max="20" style="width:50px; margin-left:6px;">
+                                <span class="rr-ep-label">eps</span>
+                            </label>
+                            <label class="rr-map-item">
+                                <input type="checkbox" name="rr_map" value="oval">
+                                Oval
+                                <input type="number" class="rr-map-episodes" data-map="oval" value="3" min="1" max="20" style="width:50px; margin-left:6px;">
+                                <span class="rr-ep-label">eps</span>
+                            </label>
+                            <label class="rr-map-item">
+                                <input type="checkbox" name="rr_map" value="speedway">
+                                Speedway
+                                <input type="number" class="rr-map-episodes" data-map="speedway" value="3" min="1" max="20" style="width:50px; margin-left:6px;">
+                                <span class="rr-ep-label">eps</span>
+                            </label>
+                            <label class="rr-map-item">
+                                <input type="checkbox" name="rr_map" value="serpentine">
+                                Serpentine
+                                <input type="number" class="rr-map-episodes" data-map="serpentine" value="3" min="1" max="20" style="width:50px; margin-left:6px;">
+                                <span class="rr-ep-label">eps</span>
+                            </label>
+                            <label class="rr-map-item">
+                                <input type="checkbox" name="rr_map" value="hairpin">
+                                Hairpin
+                                <input type="number" class="rr-map-episodes" data-map="hairpin" value="3" min="1" max="20" style="width:50px; margin-left:6px;">
+                                <span class="rr-ep-label">eps</span>
+                            </label>
+                        </div>
+                        <button type="button" id="rr-select-all" class="btn btn-small" style="margin-top:6px;">Select All</button>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="margin-top:10px;">Start Round-Robin</button>
+                </form>
+            </div>
+
+            <div id="race-status" class="status-msg"></div>
+            <div id="race-results"></div>
+        </section>
+
+        <!-- Match History Tab -->
+        <section id="matches" class="tab-content">
+
+            <!-- Filters (admin only shows UID filter) -->
+            <div class="match-filters">
+                <div class="filter-group">
+                    <label for="filter-type">Type</label>
+                    <select id="filter-type">
+                        <option value="">All</option>
+                        <option value="1v1">1v1</option>
+                        <option value="auto">Auto</option>
+                        <option value="multi">Multi</option>
+                    </select>
+                </div>
+                <div class="filter-group admin-only" style="display:none;">
+                    <label for="filter-uid">Participant UID</label>
+                    <input type="text" id="filter-uid" placeholder="e.g. 123456789">
+                </div>
+                <button id="apply-filters" class="btn">Filter</button>
+                <button id="clear-filters" class="btn">Clear</button>
+            </div>
+
+            <div id="matches-container">
+                <table id="matches-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Type</th>
+                            <th>Participants</th>
+                            <th>Episodes</th>
+                            <th>Status</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="matches-body">
+                    </tbody>
+                </table>
+                <p id="matches-empty" class="empty-msg" style="display:none;">No matches found.</p>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button id="prev-page" class="btn" disabled>Previous</button>
+                <span id="page-info">Page 1 of 1</span>
+                <button id="next-page" class="btn" disabled>Next</button>
+            </div>
+
+            <button id="refresh-matches" class="btn" style="margin-top: 0.5rem;">Refresh</button>
+
+            <!-- Match Detail Panel -->
+            <div id="match-detail" class="match-detail" style="display:none;">
+                <div class="match-detail-header">
+                    <h3 id="match-detail-title"></h3>
+                    <button id="match-detail-close" class="btn btn-small">Close</button>
+                </div>
+                <div id="match-detail-results"></div>
+                <div id="match-detail-episodes"></div>
+            </div>
+        </section>
+
+        <!-- Admin Panel Tab -->
+        <section id="admin" class="tab-content">
+
+            <div class="admin-section">
+                <h3>Admin Leaderboard</h3>
+                <p>Full leaderboard with UID and student name.</p>
+                <button id="refresh-admin-leaderboard" class="btn btn-primary">Refresh</button>
+                <div id="admin-leaderboard-container" style="margin-top: 1rem; overflow-x: auto;">
+                    <table id="admin-leaderboard-table" style="display:none;">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>UID</th>
+                                <th>Student Name</th>
+                                <th>Agent Name</th>
+                                <th>Win Rate</th>
+                                <th>Est. Score</th>
+                                <th>Episodes</th>
+                                <th>Wins</th>
+                                <th>Losses</th>
+                                <th>ELO</th>
+                                <th>Avg Route</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-leaderboard-body"></tbody>
+                    </table>
+                    <p id="admin-leaderboard-empty" class="empty-msg" style="display:none;">No data.</p>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <h3>Database Browser</h3>
+                <p>Browse all database tables interactively using Datasette.</p>
+                <button id="open-datasette-btn" class="btn btn-primary" onclick="openDatasette()">Open Database Browser</button>
+            </div>
+
+            <div class="admin-section">
+                <h3>Export Data</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="export-table">Table</label>
+                        <select id="export-table">
+                            <option value="submissions">Submissions</option>
+                            <option value="matches">Matches</option>
+                            <option value="match_results">Match Results</option>
+                            <option value="leaderboard">Leaderboard</option>
+                            <option value="users">Users</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="export-format">Format</label>
+                        <select id="export-format">
+                            <option value="csv">CSV</option>
+                            <option value="json">JSON</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="export-btn" class="btn btn-primary">Download</button>
+            </div>
+
+            <div class="admin-section">
+                <h3>Export Leaderboard + Users</h3>
+                <p>Leaderboard joined with user info (email, name) on UID.</p>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="export-lb-format">Format</label>
+                        <select id="export-lb-format">
+                            <option value="csv">CSV</option>
+                            <option value="json">JSON</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="export-lb-btn" class="btn btn-primary">Download Leaderboard</button>
+            </div>
+
+            <div class="admin-section">
+                <h3>Manage Match</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="admin-match-id">Match ID</label>
+                        <input type="number" id="admin-match-id" min="1" placeholder="e.g. 42">
+                    </div>
+                </div>
+                <button id="rerun-match-btn" class="btn btn-primary">Rerun Match</button>
+                <button id="delete-match-btn" class="btn btn-danger">Delete Match</button>
+                <div id="admin-match-status" class="status-msg"></div>
+            </div>
+
+            <div class="admin-section">
+                <h3>Delete Submission</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="delete-sub-uid">Agent UID</label>
+                        <input type="text" id="delete-sub-uid" placeholder="e.g. 123456789">
+                    </div>
+                </div>
+                <button id="delete-sub-btn" class="btn btn-danger">Delete Submission</button>
+                <div id="admin-sub-status" class="status-msg"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/app.js?v=8"></script>
+</body>
+</html>

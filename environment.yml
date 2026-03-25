@@ -1,0 +1,15 @@
+name: metadrive_tournament
+channels:
+  - defaults
+  - conda-forge
+dependencies:
+  - python=3.10
+  - numpy
+  - ffmpeg
+  - pip
+  - pip:
+      - fastapi
+      - uvicorn[standard]
+      - opencv-python-headless
+      - datasette
+      - git+https://github.com/metadriverse/metadrive.git
