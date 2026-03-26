@@ -4,6 +4,8 @@ A FastAPI-based evaluation server for multi-agent racing competitions built on t
 
 A [student starter codebase](student_starter/) is provided, which includes a simple baseline agent and training script. Students can modify and train their own agents, then submit them to the server for evaluation.
 
+<video src="https://github.com/user-attachments/assets/5a4b992b-1d59-4b47-8265-06df9fcd5149" width="1162" height="926" controls></video>
+
 ## Quick Start
 
 ### 0. Set Up the Environment
