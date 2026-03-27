@@ -1,16 +1,11 @@
-<br>
-
 ![](assets/MetaDrive_Arena_logo.png)
-
-<br>
-
 # MetaDrive Arena
 
 A FastAPI-based evaluation server for multi-agent racing competitions built on top of the [MetaDrive simulator](https://github.com/metadriverse/metadrive). Students upload trained agents which are matched against each other in 1v1 races, with results tracked on a live leaderboard.
 
 A [student starter codebase](student_starter/) is provided, which includes a simple baseline agent and training script. Students can modify and train their own agents, then submit them to the server for evaluation.
 
-<video src="https://github.com/user-attachments/assets/5a4b992b-1d59-4b47-8265-06df9fcd5149" width="1162" height="926" controls></video>
+<video src="https://github.com/user-attachments/assets/87834604-811b-412c-b926-980d6ff8e9ce" width="1162" height="926" controls></video>
 
 ## Quick Start
 
