@@ -2,7 +2,7 @@
   <img src="assets/demo.gif" height="320">
 </p>
 
-# MetaDrive Racing Tournament
+# MetaDrive Arena
 
 *Mini Project of CS260R: Reinforcement Learning. Department of Computer Science at University of California, Los Angeles.*
 

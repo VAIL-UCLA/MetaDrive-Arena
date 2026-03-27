@@ -1,4 +1,4 @@
-name: metadrive_tournament
+name: metadrive_arena
 channels:
   - defaults
   - conda-forge

@@ -1,4 +1,10 @@
-# MetaDrive Racing Tournament
+<br>
+
+![](assets/MetaDrive_Arena_logo.png)
+
+<br>
+
+# MetaDrive Arena
 
 A FastAPI-based evaluation server for multi-agent racing competitions built on top of the [MetaDrive simulator](https://github.com/metadriverse/metadrive). Students upload trained agents which are matched against each other in 1v1 races, with results tracked on a live leaderboard.
 
@@ -12,7 +18,7 @@ A [student starter codebase](student_starter/) is provided, which includes a sim
 
 ```bash
 conda env create -f environment.yml
-conda activate metadrive_tournament
+conda activate metadrive_arena
 ```
 
 ### 1. Launch the Server
