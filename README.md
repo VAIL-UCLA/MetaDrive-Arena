@@ -7,6 +7,12 @@ A [student starter codebase](student_starter/) is provided, which includes a sim
 
 <video src="https://github.com/user-attachments/assets/87834604-811b-412c-b926-980d6ff8e9ce" width="1162" height="926" controls></video>
 
+## Past Competitions
+
+| Round | Leaderboard |
+|---------|-------------|
+| Winter 2026 | [Public Round](https://vail-ucla.github.io/MetaDrive-Arena/26winter/leaderboard_26w_public.html) / [Final Round](https://vail-ucla.github.io/MetaDrive-Arena/26winter/leaderboard_26w_final.html) |
+
 ## Quick Start
 
 ### 0. Set Up the Environment
@@ -148,6 +154,7 @@ Races can be run on different track geometries:
 Scripts in [`utils/`](utils/) for administrative tasks.
 
 - **`send_tokens.py`** - Email each student their unique auth token. Reads from an exported tokens CSV and sends via SMTP. Supports `--dry-run` to preview without sending.
+
 
 ## Acknowledgments
 
