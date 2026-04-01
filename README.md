@@ -1,5 +1,5 @@
 ![](assets/MetaDrive_Arena_logo.png)
-# MetaDrive Arena
+# MetaDrive Arena &nbsp;[![Website](https://img.shields.io/badge/Project-Website-blue)](https://vail-ucla.github.io/MetaDrive-Arena/)
 
 A FastAPI-based evaluation server for multi-agent racing competitions built on top of the [MetaDrive simulator](https://github.com/metadriverse/metadrive). Students upload trained agents which are matched against each other in 1v1 races, with results tracked on a live leaderboard.
 
