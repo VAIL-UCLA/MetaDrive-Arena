@@ -1,0 +1,37 @@
+# Site settings
+title: MetaDrive Arena
+description: >
+  A multi-agent racing competition platform built on the MetaDrive simulator.
+  Students train and submit RL agents that race head-to-head on custom tracks.
+
+url: https://vail-ucla.github.io
+baseurl: /MetaDrive-Arena
+
+# Build settings
+markdown: kramdown
+highlighter: rouge
+
+# Plugins
+plugins:
+  - jekyll-seo-tag
+
+# Exclude from build
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - WEBSITE_SETUP.md
+  - vendor
+
+# Defaults
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: "default"
+
+# Collections
+collections:
+  pages:
+    output: true
+    permalink: /:path/

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title | default: site.title }}</title>
+  <meta name="description" content="{{ site.description | strip_html | strip_newlines | truncate: 160 }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  {% seo %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="{{ '/' | relative_url }}" class="nav-logo">
+          <span class="nav-logo-text">MetaDrive Arena</span>
+        </a>
+        <div class="nav-links">
+          <a href="#">Back to Top</a>
+          <a href="#features">Features</a>
+          <a href="#maps">Maps</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#results">Results</a>
+          <a href="https://github.com/VAIL-UCLA/MetaDrive-Arena" target="_blank">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      MetaDrive Arena &mdash; Built by <a href="https://github.com/VAIL-UCLA">VAIL @ UCLA</a>. Powered by the <a href="https://github.com/metadriverse/metadrive">MetaDrive Simulator</a></p>
+      Webpage powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
+  Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
+    </div>
+  </footer>
+</body>
+</html>
