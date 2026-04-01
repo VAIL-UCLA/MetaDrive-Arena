@@ -117,7 +117,7 @@ function switchLeaderboard(round, btn) {
 
 ## Acknowledgments
 
-Designed and developed by [Matthew Leng](https://github.com/matthew-leng) and [Haoyuan Cai](https://github.com/victorique-de-blois), [VAIL, UCLA](https://github.com/VAIL-UCLA).
+Designed and developed by [Matthew Leng](https://github.com/matthew-leng) and [Haoyuan Cai](https://github.com/victorique-de-blois), [VAIL @ UCLA](https://vail-ucla.github.io/).
 
 Built on the [MetaDrive](https://github.com/metadriverse/metadrive) simulator.
 
